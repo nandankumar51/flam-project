@@ -1,20 +1,72 @@
-# Collaborative Canvas
+Real-Time Collaborative Drawing Canvas
 
-A small real-time collaborative drawing app using vanilla JavaScript + HTML5 Canvas on the client and Node.js + Socket.io on the server.
+Live Demo: 🔗 https://mirola.vercel.app
 
-Features:
-- Brush and eraser
-- Color and stroke width
-- Real-time sync of strokes and cursor positions
-- Global undo/redo (server-maintained history)
-- Simple user list with assigned colors
+📋 Overview
 
-Quick start:
-1. npm install
-2. npm start
-3. Open http://localhost:3000 in two browser windows to test multi-user drawing
+A multi-user collaborative drawing app where multiple people can draw together on the same canvas in real time.
+Built with Vanilla JS, HTML5 Canvas, Node.js, and Socket.io — no frameworks, no drawing libraries.
 
-Notes:
-- This is a minimal implementation focused on core requirements. See `ARCHITECTURE.md` for protocol and undo/redo strategy.
-- Time spent: ~2 hours scaffolding + core features (est.).
+🚀 Features
 
+✏️ Brush, Eraser, Colors, and Stroke Width
+
+⚡ Real-time drawing sync across users
+
+👥 Show online users & cursors
+
+↩️ Global Undo / Redo
+
+🔄 Smooth stroke rendering
+
+🧱 Basic conflict handling when users overlap
+
+🧰 Tech Stack
+
+Frontend: HTML5, CSS, Vanilla JavaScript
+
+Backend: Node.js, Express, Socket.io
+
+Communication: WebSockets
+
+⚙️ Setup
+git clone https://github.com/yourusername/collaborative-canvas.git
+cd collaborative-canvas
+npm install
+npm start
+
+
+Then open:
+👉 http://localhost:3000 in multiple tabs to test real-time drawing.
+
+📁 Structure
+collaborative-canvas/
+├── client/
+│   ├── index.html
+│   ├── style.css
+│   ├── canvas.js
+│   ├── websocket.js
+│   └── main.js
+├── server/
+│   ├── server.js
+│   ├── rooms.js
+│   └── drawing-state.js
+├── package.json
+└── README.md
+
+💡 Known Limitations
+
+Undo/Redo can conflict if used by multiple users at once
+
+Canvas state resets on server restart
+
+No authentication implemented yet
+
+👨‍💻 Contributors
+Name	Role
+Member 1	Frontend (Canvas Drawing)
+Member 2	Backend (WebSocket Sync)
+Member 3	State Management & Docs
+🧠 Summary
+
+This project shows real-time synchronization, efficient canvas rendering, and shared state management — all built from scratch using pure web technologies.
