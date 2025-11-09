@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+#app{display:flex;min-height:100vh;background:linear-gradient(180deg,#f6f9fc 0%,#ffffff 100%)}
+#toolbar{width:260px;padding:18px;border-right:1px solid rgba(16,24,40,0.06);background:rgba(255,255,255,0.9);box-shadow:0 1px 0 rgba(16,24,40,0.03);display:flex;flex-direction:column;gap:12px}
+#main{flex:1;position:relative;display:flex;align-items:stretch}
+.canvas-container{flex:1;position:relative;padding:18px}
+canvas{width:100%;height:calc(100vh - 36px);display:block;border-radius:8px;background:linear-gradient(180deg,#ffffff, #f7fbff);box-shadow:0 6px 18px rgba(16,24,40,0.08)}
+#cursors{position:absolute;left:18px;top:18px;pointer-events:none}
+
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#2b7cff,#7a5cff);display:flex;align-items:center;justify-content:center;color:white;font-size:20px}
+.title{font-weight:600;font-size:16px}
+
+.controls{background:transparent;padding-top:6px}
+.control-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.control-label{font-size:13px;color:#334155}
+.segmented{display:flex;gap:8px;margin:10px 0}
+.seg{padding:8px 12px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);background:#fff;cursor:pointer}
+.seg.active{background:#2b7cff;color:#fff;border-color:transparent}
+.toolbar-actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+.icon{padding:8px 10px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);background:#fff;cursor:pointer}
+.danger{padding:8px 10px;background:#ff4d4f;color:#fff;border:none;border-radius:8px}
+
+.users-section{margin-top:6px}
+#users{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+#users li{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;background:rgba(15,23,42,0.02)}
+.user-color{width:14px;height:14px;border-radius:50%;display:inline-block}
+.meta{margin-top:auto;font-size:12px;color:#6b7280}
+
+.remote-cursor{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.remote-cursor .dot{width:12px;height:12px;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.remote-cursor .label{margin-top:6px;padding:4px 6px;border-radius:6px;background:rgba(0,0,0,0.6);color:white;font-size:11px;white-space:nowrap}
+
+/* responsive tweaks */
+@media (max-width:900px){
+	#toolbar{width:72px;padding:10px}
+	.title{display:none}
+	.brand .logo{width:38px;height:38px}
+}

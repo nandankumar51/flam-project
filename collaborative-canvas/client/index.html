@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Canvas</title>
+  <!-- Use a clean sans-serif for a modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="toolbar">
+      <div class="brand">
+        <div class="logo">🎨</div>
+        <div class="title">Collaborative Canvas</div>
+      </div>
+
+      <div class="controls">
+        <div class="control-row">
+          <label class="control-label">Color</label>
+          <input id="color" type="color" value="#000000">
+        </div>
+        <div class="control-row">
+          <label class="control-label">Width</label>
+          <input id="width" type="range" min="1" max="50" value="4">
+        </div>
+
+        <div class="segmented">
+          <button id="brushBtn" class="seg active">Brush</button>
+          <button id="eraserBtn" class="seg">Eraser</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button id="undoBtn" class="icon">⟲</button>
+          <button id="redoBtn" class="icon">⟲</button>
+          <button id="clearBtn" class="danger">Clear</button>
+        </div>
+      </div>
+
+      <div class="users-section">
+        <h4>Online</h4>
+        <ul id="users"></ul>
+      </div>
+
+      <div class="meta">
+        <div id="me">You: <span id="myId">-</span></div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+        <div id="cursors"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="websocket.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

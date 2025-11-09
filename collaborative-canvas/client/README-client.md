@@ -1,0 +1,1 @@
+Client notes: open index.html served from server; scripts expect socket.io client loaded from CDN. Use modern browsers (Chrome/Firefox).
